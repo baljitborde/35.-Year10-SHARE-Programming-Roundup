@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Fundamentals – Share Task</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+input[type="radio"]{ position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+label.opt{
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover{ background:#e3f2fd; border-color:#007BA6; }
+
+.fb{ display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65;
+     padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad{ background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct{ display:none; }
+
+/* Q1 MCQ correct=b */
+#q1_a:checked ~ .qbox1 label.opt, #q1_b:checked ~ .qbox1 label.opt,
+#q1_c:checked ~ .qbox1 label.opt, #q1_d:checked ~ .qbox1 label.opt{ pointer-events:none; cursor:default; }
+
+#q1_b:checked ~ .qbox1 label[for="q1_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_b:checked ~ .qbox1 .fb1-ok{ display:block; }
+#q1_b:checked ~ .qbox1 .reveal-correct{ display:block; }
+
+#q1_a:checked ~ .qbox1 label[for="q1_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_a:checked ~ .qbox1 label[for="q1_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_a:checked ~ .qbox1 .fb1-bad{ display:block; }
+
+#q1_c:checked ~ .qbox1 label[for="q1_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_c:checked ~ .qbox1 label[for="q1_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_c:checked ~ .qbox1 .fb1-bad2{ display:block; }
+
+#q1_d:checked ~ .qbox1 label[for="q1_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_d:checked ~ .qbox1 label[for="q1_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_d:checked ~ .qbox1 .fb1-bad3{ display:block; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+  <!-- ═════════ BANNER ═════════ -->
+  <div style="background:#007BA6;padding:32px 40px 28px;">
+    <div style="font-family:'Lato',sans-serif;font-size:24pt;font-weight:700;color:#ffffff;margin:0 0 6px;">Python Fundamentals</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;color:rgba(255,255,255,0.88);">Share Task &nbsp;|&nbsp; Year 10 Computer Science &nbsp;&middot;&nbsp; Edexcel iGCSE 4CP0</div>
+    <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 5 minutes</span>
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 1 exam-style question</span>
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; Select your answer below</span>
+    </div>
+  </div>
+
+  <div style="padding:40px 40px 0;">
+
+    <!-- ═════════ BEFORE YOU BEGIN ═════════ -->
+    <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin-bottom:24px;">
+      <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128161; Before you begin</div>
+      <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">Read the program below carefully. Trace through it <strong>line by line</strong> &mdash; keep track of every variable's value as it changes. Work out the data type at each stage. Then select the answer you believe is correct. Detailed feedback will appear immediately.</p>
+    </div>
+
+    <!-- ═════════ THE QUESTION ═════════ -->
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+      <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#C62828;margin-bottom:14px;">&#9998; Exam-style question &mdash; trace this program</div>
+
+      <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 16px;">A student writes the following Python program. What is printed when it runs?</p>
+
+      <!-- Code block -->
+      <div style="background:#1e1e2e;border-radius:6px;padding:18px 22px;overflow-x:auto;margin-bottom:20px;">
+        <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2.1;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cba6f7;">def</span> <span style="color:#89b4fa;">classify</span>(<span style="color:#fab387;">mark</span>)<span style="color:#89dceb;">:</span>
+    <span style="color:#cba6f7;">if</span> <span style="color:#fab387;">mark</span> <span style="color:#89dceb;">&gt;=</span> <span style="color:#b5cea8;">80</span><span style="color:#89dceb;">:</span>
+        <span style="color:#cba6f7;">return</span> <span style="color:#a6e3a1;">"Distinction"</span>
+    <span style="color:#cba6f7;">elif</span> <span style="color:#fab387;">mark</span> <span style="color:#89dceb;">&gt;=</span> <span style="color:#b5cea8;">60</span><span style="color:#89dceb;">:</span>
+        <span style="color:#cba6f7;">return</span> <span style="color:#a6e3a1;">"Merit"</span>
+    <span style="color:#cba6f7;">else</span><span style="color:#89dceb;">:</span>
+        <span style="color:#cba6f7;">return</span> <span style="color:#a6e3a1;">"Pass"</span>
+
+<span style="color:#fab387;">raw</span>    <span style="color:#89dceb;">=</span> <span style="color:#a6e3a1;">"75"</span>
+<span style="color:#fab387;">score</span>  <span style="color:#89dceb;">=</span> <span style="color:#89b4fa;">int</span>(<span style="color:#fab387;">raw</span>) <span style="color:#89dceb;">+</span> <span style="color:#b5cea8;">5</span>
+<span style="color:#fab387;">grade</span>  <span style="color:#89dceb;">=</span> <span style="color:#89b4fa;">classify</span>(<span style="color:#fab387;">score</span>)
+<span style="color:#89b4fa;">print</span>(<span style="color:#fab387;">grade</span> <span style="color:#89dceb;">+</span> <span style="color:#a6e3a1;">" ("</span> <span style="color:#89dceb;">+</span> <span style="color:#89b4fa;">str</span>(<span style="color:#fab387;">score</span>) <span style="color:#89dceb;">+</span> <span style="color:#a6e3a1;">")"</span>)</code>
+      </div>
+
+      <!-- Variable trace helper -->
+      <div style="background:#f5f5f5;border:1px solid #d0d0d0;border-radius:6px;padding:14px 18px;margin-bottom:20px;">
+        <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">&#128270; Hint &mdash; things to check as you trace</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+          <div style="background:#fff;border-radius:6px;padding:10px 12px;border-left:3px solid #007BA6;">
+            <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:3px;">What type is <code style="font-family:'Courier New',monospace;font-size:10pt;">raw</code>?</div>
+            <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">"75" is in quote marks &mdash; it is a <strong>string</strong>, not an integer.</div>
+          </div>
+          <div style="background:#fff;border-radius:6px;padding:10px 12px;border-left:3px solid #007BA6;">
+            <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:3px;">What does <code style="font-family:'Courier New',monospace;font-size:10pt;">int(raw) + 5</code> give?</div>
+            <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">Cast "75" to integer 75, then add 5. What is <code style="font-family:'Courier New',monospace;font-size:10pt;">score</code>?</div>
+          </div>
+          <div style="background:#fff;border-radius:6px;padding:10px 12px;border-left:3px solid #007BA6;">
+            <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:3px;">Which branch runs?</div>
+            <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">Work out <code style="font-family:'Courier New',monospace;font-size:10pt;">score</code>, then check each condition in order.</div>
+          </div>
+          <div style="background:#fff;border-radius:6px;padding:10px 12px;border-left:3px solid #007BA6;">
+            <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:3px;">What does the <code style="font-family:'Courier New',monospace;font-size:10pt;">print</code> build?</div>
+            <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">Notice <code style="font-family:'Courier New',monospace;font-size:10pt;">str(score)</code> &mdash; why is that needed before the <code style="font-family:'Courier New',monospace;font-size:10pt;">+</code>?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Answer options -->
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;font-weight:700;color:#333333;margin-bottom:12px;">Select the correct output:</div>
+      <input type="radio" id="q1_a" name="q1">
+      <input type="radio" id="q1_b" name="q1">
+      <input type="radio" id="q1_c" name="q1">
+      <input type="radio" id="q1_d" name="q1">
+      <div class="qbox1">
+        <label for="q1_a" class="opt"><code style="font-family:'Courier New',monospace;">Merit (75)</code> &mdash; <span style="font-size:12pt;color:#888;">score stays 75 because "75" is already a number</span></label>
+        <label for="q1_b" class="opt"><code style="font-family:'Courier New',monospace;">Distinction (80)</code> &mdash; <span style="font-size:12pt;color:#888;">score becomes 80 after casting and adding 5</span></label>
+        <label for="q1_c" class="opt"><code style="font-family:'Courier New',monospace;">Merit (80)</code> &mdash; <span style="font-size:12pt;color:#888;">score becomes 80 but 80 &ge; 80 is not satisfied by the first branch</span></label>
+        <label for="q1_d" class="opt"><code style="font-family:'Courier New',monospace;">7575 (80)</code> &mdash; <span style="font-size:12pt;color:#888;">adding "75" + 5 concatenates because "75" is a string</span></label>
+
+        <!-- ✓ Correct -->
+        <div class="fb fb-ok fb1-ok">
+          &#10003; <strong>Correct!</strong> Let&rsquo;s trace through every line to confirm:
+
+          <div class="reveal-correct">
+            <div style="overflow-x:auto;margin-top:14px;">
+              <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+                <thead>
+                  <tr>
+                    <th style="background:#007BA6;color:#fff;padding:8px 14px;text-align:left;border:1px solid #007BA6;">Line</th>
+                    <th style="background:#007BA6;color:#fff;padding:8px 14px;text-align:left;border:1px solid #007BA6;">What happens</th>
+                    <th style="background:#007BA6;color:#fff;padding:8px 14px;text-align:left;border:1px solid #007BA6;">Value / type stored</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;">raw = "75"</td>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;">Assigns a string literal (quote marks make it a string, not an integer)</td>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;font-weight:700;color:#C62828;">"75" &nbsp;<span style="font-size:11pt;font-weight:400;color:#888;">(str)</span></td>
+                  </tr>
+                  <tr style="background:#f9f9f9;">
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;">score = int(raw) + 5</td>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">int("75")</code> casts the string to the integer <strong>75</strong>, then adds 5 &rarr; <strong>80</strong></td>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;font-weight:700;color:#C62828;">80 &nbsp;<span style="font-size:11pt;font-weight:400;color:#888;">(int)</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;">grade = classify(80)</td>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;">Calls the function with <code style="font-family:'Courier New',monospace;">mark = 80</code>. First condition: <code style="font-family:'Courier New',monospace;">80 &gt;= 80</code> &rarr; <strong>True</strong> &mdash; returns <strong>"Distinction"</strong></td>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;font-weight:700;color:#C62828;">"Distinction" &nbsp;<span style="font-size:11pt;font-weight:400;color:#888;">(str)</span></td>
+                  </tr>
+                  <tr style="background:#f9f9f9;">
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;">print(grade + " (" + str(score) + ")")</td>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">str(80)</code> converts the integer to <strong>"80"</strong>. All parts concatenate: <code style="font-family:'Courier New',monospace;">"Distinction" + " (" + "80" + ")"</code></td>
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;font-weight:700;color:#C62828;">"Distinction (80)"</td>
+                  </tr>
+                  <tr style="background:#e8f5e9;">
+                    <td style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;font-weight:700;color:#1b5e20;">OUTPUT</td>
+                    <td colspan="2" style="padding:8px 14px;border:1px solid #d0d0d0;font-family:'Courier New',monospace;font-size:14pt;font-weight:700;color:#1b5e20;">Distinction (80)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:12px;font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;line-height:1.7;">Three key skills were tested here: <strong>casting</strong> (<code style="font-family:'Courier New',monospace;">int("75")</code> converts a string to an integer so arithmetic is possible), <strong>subroutine calls</strong> (passing <code style="font-family:'Courier New',monospace;">score</code> into <code style="font-family:'Courier New',monospace;">classify()</code> and using the returned value), and <strong>selection</strong> (checking <code style="font-family:'Courier New',monospace;">80 &gt;= 80</code> is True on the very first branch). All three are core to the 4CP0 paper.</div>
+          </div>
+        </div>
+
+        <!-- ✗ Wrong: A — forgot the +5 -->
+        <div class="fb fb-bad fb1-bad">
+          &#10007; <strong>Not quite.</strong> You correctly identified Merit for a score of 75, but the score is not 75. Look carefully at line 2: <code style="font-family:'Courier New',monospace;">score = int(raw) + 5</code>. The <code style="font-family:'Courier New',monospace;">int("75")</code> cast converts the string to the integer 75, and then <strong>5 is added</strong>, making <code style="font-family:'Courier New',monospace;">score = 80</code>. With a score of 80, the first condition <code style="font-family:'Courier New',monospace;">mark &gt;= 80</code> is True, so the function returns <strong>"Distinction"</strong>. The correct output is <strong>Distinction (80)</strong>.
+        </div>
+
+        <!-- ✗ Wrong: C — thinks 80 >= 80 fails the first branch -->
+        <div class="fb fb-bad fb1-bad2">
+          &#10007; <strong>Almost &mdash; your score calculation is right, but check the operator.</strong> You correctly worked out that <code style="font-family:'Courier New',monospace;">score = 80</code>. The mistake is in reading the first condition: it uses <code style="font-family:'Courier New',monospace;">&gt;=</code> (greater than <em>or equal to</em>), not just <code style="font-family:'Courier New',monospace;">&gt;</code>. So <code style="font-family:'Courier New',monospace;">80 &gt;= 80</code> is <strong>True</strong> &mdash; the first branch <em>does</em> run and <strong>"Distinction"</strong> is returned. The correct output is <strong>Distinction (80)</strong>.
+        </div>
+
+        <!-- ✗ Wrong: D — thinks "75" + 5 concatenates -->
+        <div class="fb fb-bad fb1-bad3">
+          &#10007; <strong>Not quite &mdash; check how casting works.</strong> You correctly spotted that <code style="font-family:'Courier New',monospace;">raw = "75"</code> is a string, but the code does not try to add a string and an integer directly. It wraps the string in <code style="font-family:'Courier New',monospace;">int()</code> first: <code style="font-family:'Courier New',monospace;">int("75")</code> converts <strong>"75"</strong> to the integer <strong>75</strong>, and then <code style="font-family:'Courier New',monospace;">75 + 5 = 80</code>. If the cast had been missing (<code style="font-family:'Courier New',monospace;">raw + 5</code>), you would get a <strong>TypeError</strong> &mdash; not concatenation, because you cannot use <code style="font-family:'Courier New',monospace;">+</code> between a string and an integer. The correct output is <strong>Distinction (80)</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ═════════ CLOSING STRIP ═════════ -->
+    <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin-top:8px;">
+      <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Be ready to discuss your answer with the class &mdash; can you explain <em>why</em> each of the other three options is wrong? That is exactly the level of reasoning the Edexcel 4CP0 exam expects.</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
